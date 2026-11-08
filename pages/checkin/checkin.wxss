@@ -1,0 +1,32 @@
+.cal-cell.dow { font-size: 22rpx; color: var(--ink-2); height: 48rpx; border: none; }
+.cal-cell.nav, .nav.dis { opacity: .35; }
+.sub { font-size: 26rpx; color: var(--ink-2); }
+/* 今天存什么：引导卡 */
+.nudge { background: linear-gradient(135deg, #FFF, #FFF3DC); border: 3rpx solid rgba(245, 166, 35, .35); border-radius: 28rpx; padding: 28rpx 32rpx; margin-bottom: 26rpx; box-shadow: 0 6rpx 24rpx rgba(245, 166, 35, .12); }
+.nud-row1 { display: flex; align-items: center; gap: 20rpx; }
+.nud-ico { font-size: 48rpx; }
+.nud-main { flex: 1; min-width: 0; }
+.nud-title { font-size: 30rpx; font-weight: 700; }
+.nud-sub { font-size: 23rpx; color: var(--ink-2); margin-top: 4rpx; }
+.nud-bar { margin-top: 18rpx; }
+.nud-nums { display: flex; gap: 16rpx; margin-top: 18rpx; }
+.nn { flex: 1; background: var(--card); border-radius: 18rpx; padding: 14rpx 0; display: flex; flex-direction: column; align-items: center; }
+.nn-b { font-size: 28rpx; font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
+.nn-l { font-size: 20rpx; color: var(--ink-2); margin-top: 2rpx; }
+.nud-acts { margin-top: 20rpx; flex-wrap: wrap; gap: 16rpx; }
+/* 顶部选目标 + 一键存 */
+.nud-pick-row { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; margin-bottom: 18rpx; }
+.nud-mgr { font-size: 24rpx; color: var(--ink-2); padding: 8rpx 4rpx; }
+.nud-mgr:active { color: var(--brand); }
+.goal-tag { font-size: 24rpx; color: var(--brand); font-weight: 600; background: rgba(245, 166, 35, .1); padding: 8rpx 20rpx; border-radius: 999rpx; max-width: 340rpx; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: inline-block; }
+.goal-tag.big { font-size: 28rpx; padding: 12rpx 26rpx; }
+.nud-quicks { margin-top: 22rpx; }
+.wrow { display: flex; align-items: center; gap: 16rpx; margin-top: 18rpx; }
+.wlb { font-size: 24rpx; color: var(--ink-2); }
+.nud-done { margin-left: auto; font-size: 22rpx; color: var(--green); font-weight: 600; }
+.chip-custom { color: var(--ink-2); }
+.fire { display: flex; align-items: center; gap: 10rpx; font-size: 28rpx; margin-top: 20rpx; }
+.fire .b { font-weight: 700; }
+.sheet-title { font-size: 34rpx; font-weight: 700; margin-bottom: 32rpx; display: flex; justify-content: space-between; }
+.sheet-title .x { color: var(--ink-2); padding: 0 10rpx; }
+input { border: 3rpx solid var(--line); border-radius: 20rpx; padding: 22rpx 24rpx; background: var(--bg); font-size: 30rpx; }

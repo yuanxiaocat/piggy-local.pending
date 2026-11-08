@@ -1,0 +1,14 @@
+/* 组件样式独立：page 级样式不作用于自定义组件 */
+.overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.4); z-index: 2500; display: flex; align-items: flex-end; }
+.sheet { background: #FFFFFF; width: 100%; box-sizing: border-box; border-radius: 40rpx 40rpx 0 0; padding: 40rpx 40rpx calc(40rpx + env(safe-area-inset-bottom)); }
+.sheet-title { font-size: 34rpx; font-weight: 700; margin-bottom: 32rpx; display: flex; justify-content: space-between; color: #2C2A28; }
+.sheet-title .x { color: #6B6560; padding: 0 10rpx; }
+.stack { display: flex; flex-direction: column; gap: 16rpx; }
+.row { display: flex; align-items: center; gap: 16rpx; }
+.btn { display: flex; align-items: center; justify-content: center; padding: 22rpx 40rpx; border-radius: 20rpx; font-size: 30rpx; font-weight: 600; box-sizing: border-box; }
+.btn:active { transform: scale(.96); }
+.btn-ghost { background: #EFE4D8; color: #2C2A28; }
+.btn-danger { background: #E5604D; color: #fff; }
+.btn-block { width: 100%; }
+.g-sub { font-size: 26rpx; color: #6B6560; }
+.red-b { color: #E5604D; font-weight: 700; }

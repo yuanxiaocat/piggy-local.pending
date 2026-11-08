@@ -1,0 +1,19 @@
+.gd-mask { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: rgba(0,0,0,.55); z-index: 3000; display: flex; align-items: center; justify-content: center; }
+.gd-card { width: 84vw; max-width: 620rpx; background: #FFFFFF; border-radius: 32rpx; padding: 28rpx 32rpx 32rpx; box-sizing: border-box; box-shadow: 0 20rpx 60rpx rgba(0,0,0,.25); }
+.gd-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6rpx; }
+.gd-stepno { font-size: 22rpx; color: #B0A99F; font-variant-numeric: tabular-nums; }
+.gd-skip { font-size: 24rpx; color: #6B6560; padding: 8rpx 4rpx; }
+.gd-card swiper { height: 560rpx; }
+.gd-body { height: 100%; padding: 8rpx 6rpx 16rpx; box-sizing: border-box; }
+.gd-ico { font-size: 76rpx; text-align: center; line-height: 1.2; margin: 8rpx 0 10rpx; }
+.gd-title { font-size: 34rpx; font-weight: 700; color: #2C2A28; text-align: center; margin-bottom: 22rpx; }
+.gd-line { font-size: 26rpx; color: #4A4540; line-height: 1.65; margin-bottom: 14rpx; }
+.gd-dotc { color: #F5A623; font-weight: 700; }
+.gd-dots { display: flex; justify-content: center; gap: 12rpx; margin: 8rpx 0 22rpx; }
+.gd-dot { width: 12rpx; height: 12rpx; border-radius: 50%; background: #EFE4D8; transition: all .2s; }
+.gd-dot.on { width: 34rpx; border-radius: 99rpx; background: #F5A623; }
+.gd-btns { display: flex; gap: 16rpx; }
+.gd-prev { flex: 0 0 30%; background: #EFE4D8; color: #2C2A28; font-size: 26rpx; padding: 18rpx 0; border-radius: 999rpx; display: flex; align-items: center; justify-content: center; }
+.gd-prev.gone { visibility: hidden; }
+.gd-next { flex: 1; font-size: 28rpx; padding: 18rpx 0; border-radius: 999rpx; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #F5A623, #FF8A5C); color: #fff; box-shadow: 0 8rpx 20rpx rgba(245,166,35,.32); }
+.gd-prev:active, .gd-next:active { transform: scale(.96); }

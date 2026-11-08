@@ -1,0 +1,30 @@
+<view class="gd-mask" wx:if="{{show}}" catchtap="skip" catchtouchmove="noop">
+  <view class="gd-card" catchtap="noop">
+    <view class="gd-top">
+      <text class="gd-stepno">{{idx + 1}} / {{steps.length}}</text>
+      <text class="gd-skip" bindtap="skip">跳过 ›</text>
+    </view>
+
+    <swiper current="{{idx}}" duration="260" bindchange="onSwiper">
+      <swiper-item wx:for="{{steps}}" wx:key="title">
+        <scroll-view scroll-y class="gd-body">
+          <view class="gd-ico">{{item.icon}}</view>
+          <view class="gd-title">{{item.title}}</view>
+          <view class="gd-line" wx:for="{{item.lines}}" wx:for-item="ln" wx:key="*this">
+            <text class="gd-dotc">· </text>{{ln}}
+          </view>
+        </scroll-view>
+      </swiper-item>
+    </swiper>
+
+    <view class="gd-dots">
+      <view class="gd-dot {{idx === index ? 'on' : ''}}" wx:for="{{steps}}" wx:key="index"
+            bindtap="onDot" data-i="{{index}}"></view>
+    </view>
+
+    <view class="gd-btns">
+      <view class="btn btn-ghost gd-prev {{idx === 0 ? 'gone' : ''}}" bindtap="prev">‹ 上一步</view>
+      <view class="btn btn-primary gd-next" bindtap="next">{{idx === steps.length - 1 ? '开始使用 🚀' : '下一步 ›'}}</view>
+    </view>
+  </view>
+</view>

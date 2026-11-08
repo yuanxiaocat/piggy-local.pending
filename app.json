@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/goals/goals",
+    "pages/goalDetail/goalDetail",
+    "pages/checkin/checkin",
+    "pages/bills/bills",
+    "pages/stats/stats"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F5A623",
+    "navigationBarTitleText": "存钱罐",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF8EF"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8A837B",
+    "selectedColor": "#F5A623",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/checkin/checkin", "text": "存钱" },
+      { "pagePath": "pages/bills/bills", "text": "记账" },
+      { "pagePath": "pages/stats/stats", "text": "钱包" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

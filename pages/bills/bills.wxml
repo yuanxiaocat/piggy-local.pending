@@ -1,0 +1,130 @@
+<view class="wrap">
+  <!-- 结余 Hero -->
+  <view class="bill-hero">
+    <view class="bh-label">{{sum.label}} · {{sum.count}} 笔</view>
+    <view class="bh-balance">{{sum.balanceTxt}}</view>
+    <view class="bh-row">
+      <text>收入 <text class="b">{{sum.incomeTxt}}</text></text>
+      <text>支出 <text class="b">{{sum.expenseTxt}}</text></text>
+    </view>
+    <view class="bh-save" wx:if="{{sum.saveAmt > 0}}">另存入小荷包 {{sum.saveTxt}}（不计收支）</view>
+  </view>
+
+  <!-- 工具栏：时间区间 + 收/支 -->
+  <view class="toolbar">
+    <picker class="mp" range="{{rangeNames}}" value="{{rangeIdx}}" bindchange="onRange">
+      <view class="mini-select">{{rangeNames[rangeIdx]}} ▾</view>
+    </picker>
+    <view class="seg mini">
+      <view class="s {{type === 'all' ? 'sel' : ''}}" bindtap="onType" data-t="all">全部</view>
+      <view class="s {{type === 'income' ? 'sel' : ''}}" bindtap="onType" data-t="income">收</view>
+      <view class="s {{type === 'expense' ? 'sel' : ''}}" bindtap="onType" data-t="expense">支</view>
+    </view>
+  </view>
+
+  <!-- 账户流水视图：按账户筛选 -->
+  <scroll-view scroll-x class="acct-bar" wx:if="{{acctChips.length > 1}}">
+    <view class="achip {{acct === item.id ? 'sel' : ''}}" wx:for="{{acctChips}}" wx:key="id"
+          bindtap="onAcct" data-id="{{item.id}}">{{item.label}}</view>
+  </scroll-view>
+  <view class="acct-sum" wx:if="{{acctInfo}}">
+    <view class="as-row">
+      <text class="as-name">{{acctInfo.name}}当前余额</text>
+      <text class="as-bal">{{acctInfo.balTxt}}</text>
+    </view>
+    <view class="as-grid">
+      <text>关联流水 {{acctInfo.count}} 笔</text>
+      <text>收 +{{acctInfo.incTxt}}</text>
+      <text>支 -{{acctInfo.expTxt}}</text>
+      <text wx:if="{{acctInfo.saveTxt}}">小荷包 -{{acctInfo.saveTxt}}</text>
+      <text>转入 +{{acctInfo.tInTxt}}</text>
+      <text>转出 -{{acctInfo.tOutTxt}}</text>
+    </view>
+  </view>
+
+  <!-- 搜索 -->
+  <view class="search-box">
+    <text class="s-ico">🔍</text>
+    <input placeholder="搜索分类/备注/目标" placeholder-class="s-ph" value="{{kwVal}}"
+           bindinput="onKw" confirm-type="search" adjust-position="{{false}}" />
+    <text class="clr" wx:if="{{kw}}" bindtap="clearKw">✕</text>
+  </view>
+
+  <!-- 本月支出 TOP3 -->
+  <view class="card" wx:if="{{mcat && mcat.total}}">
+    <view class="card-title">🥧 {{sum.label}}支出 TOP3</view>
+    <view wx:for="{{mcat.top}}" wx:key="cat" style="margin-bottom:16rpx">
+      <view class="row between f26">
+        <text>{{item.icon}} {{item.cat}}</text>
+        <text class="money">{{item.amtTxt}} · {{item.pctTxt}}</text>
+      </view>
+      <view class="pbar"><view class="fill" style="{{item.barStyle}}"></view></view>
+    </view>
+  </view>
+
+  <!-- 明细 -->
+  <view class="card">
+    <view class="card-title">🧾 流水明细 <text class="more" bindtap="exportBills">⬇️ 导出账单</text></view>
+    <block wx:for="{{groups}}" wx:key="date" wx:for-item="grp">
+      <view class="day-head">
+        <text>{{grp.label}}</text>
+        <text>{{grp.incomeTxt}} {{grp.expenseTxt}}</text>
+      </view>
+      <view class="txn" wx:for="{{grp.items}}" wx:key="id" wx:for-item="r"
+            bindlongpress="onLong" data-id="{{r.id}}">
+        <view class="t-ico">{{r.ico}}</view>
+        <view class="t-body">
+          <view class="t-cat">{{r.category}}</view>
+          <view class="t-note" wx:if="{{r.sub}}">{{r.sub}}</view>
+        </view>
+        <view class="t-amt {{r.type === 'income' ? 't-in' : r.type === 'save' ? 't-save' : 't-out'}}">{{r.amtTxt}}</view>
+      </view>
+    </block>
+    <view class="empty" wx:if="{{!groups.length}}">
+      <view class="e-ico">🧾</view>
+      <view class="e-txt">{{hasAny ? '没有符合筛选条件的记录（试试切换区间或全部账户）' : '还没有记过账，点右下角「＋」开始'}}</view>
+    </view>
+  </view>
+
+  <view class="fab" bindtap="newRec">＋</view>
+
+  <!-- 记一笔/编辑弹窗 -->
+  <view class="overlay" wx:if="{{showRec}}" bindtap="closeRec">
+    <scroll-view class="sheet" scroll-y scroll-with-animation scroll-into-view="{{siv}}" catchtap="noop" style="{{sheetStyle}}"><view class="sheet-inner">
+      <view class="sheet-title">{{recId ? '编辑记录 ✎' : '记一笔 🧾'}}<text class="x" bindtap="closeRec">✕</text></view>
+      <view class="seg" style="margin-bottom:28rpx">
+        <view class="s {{recType === 'expense' ? 'sel' : ''}}" bindtap="switchType" data-t="expense">支出</view>
+        <view class="s {{recType === 'income' ? 'sel' : ''}}" bindtap="switchType" data-t="income">收入</view>
+      </view>
+      <view id="f1" bindtap="onFieldFocus" data-f="f1" class="field">
+        <view class="lb">金额（元）</view>
+        <input adjust-position="{{false}}" type="digit" placeholder="35.00" value="{{recAmount}}" bindinput="onRecAmt" />
+      </view>
+      <view id="f2" bindtap="onFieldFocus" data-f="f2" class="field">
+        <view class="lb">分类</view>
+        <view class="cat-grid">
+          <view class="cg {{recCatIdx === index ? 'sel' : ''}}" wx:for="{{recCats}}" wx:key="*this" bindtap="onRecCat" data-idx="{{index}}">
+            <text class="i">{{item[1]}}</text><text>{{item[0]}}</text>
+          </view>
+        </view>
+      </view>
+      <view id="f3" bindtap="onFieldFocus" data-f="f3" class="field">
+        <view class="lb">日期</view>
+        <picker mode="date" value="{{recDate}}" bindchange="onRecDate">
+          <view class="picker">{{recDate}}</view>
+        </picker>
+      </view>
+      <view id="f4" bindtap="onFieldFocus" data-f="f4" class="field">
+        <view class="lb">{{recType === 'expense' ? '付款账户（选后自动扣余额）' : '收款账户（选后自动加余额）'}}</view>
+        <picker range="{{wNames}}" value="{{recWIdx}}" bindchange="onRecW">
+          <view class="picker">{{wNames[recWIdx]}}</view>
+        </picker>
+      </view>
+      <view id="f5" bindtap="onFieldFocus" data-f="f5" class="field">
+        <view class="lb">备注（选填）</view>
+        <input adjust-position="{{false}}" maxlength="30" placeholder="午饭" value="{{recNote}}" bindinput="onRecNote" />
+      </view>
+      <view class="btn btn-primary btn-block" bindtap="saveRec">{{recId ? '保存修改' : '保存'}}</view>
+    </view></scroll-view>
+  </view>
+</view>

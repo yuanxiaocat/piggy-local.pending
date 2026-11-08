@@ -1,0 +1,38 @@
+<view class="overlay" wx:if="{{show}}" bindtap="close">
+  <scroll-view class="sheet" scroll-y scroll-with-animation catchtap="noop" style="{{sheetStyle}}">
+    <view class="gf-inner">
+      <view class="sheet-title">{{id ? '编辑目标' : '新建目标'}}<text class="x" bindtap="close">✕</text></view>
+      <view class="gf-tip" wx:if="{{!id}}">
+        <view class="gf-tip-title">💡 搭配支付宝小荷包更香</view>
+        <view class="gf-tip-txt">去支付宝搜「小荷包」，建一个同名存钱目标把真钱放进去；这边记目标和进度，小荷包负责替你守住这笔钱——记账、钱包、目标存款三本账一处看清全部资产。</view>
+      </view>
+      <view class="field">
+        <view class="lb">名称（≤20 字，必填）</view>
+        <input maxlength="20" placeholder="比如：换一部手机" value="{{name}}" bindinput="onName" />
+      </view>
+      <view class="field">
+        <view class="lb">目标金额（元，必填 &gt;0）</view>
+        <input type="digit" placeholder="6000" value="{{target}}" bindinput="onTarget" />
+      </view>
+      <view class="field">
+        <view class="lb">期限（可选）</view>
+        <picker mode="date" value="{{deadline}}" bindchange="onDeadline">
+          <view class="picker">{{deadline || '点击选择日期'}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <view class="lb">图标</view>
+        <view class="emoji-row">
+          <view class="e {{iconIdx === index ? 'sel' : ''}}" wx:for="{{icons}}" wx:key="*this" bindtap="onIcon" data-idx="{{index}}">{{item}}</view>
+        </view>
+      </view>
+      <view class="field">
+        <view class="lb">颜色</view>
+        <view class="color-row">
+          <view class="c {{colorIdx === index ? 'sel' : ''}}" wx:for="{{colors}}" wx:key="*this" bindtap="onColor" data-idx="{{index}}" style="background:{{item}}"></view>
+        </view>
+      </view>
+      <view class="btn btn-primary btn-block" bindtap="save">{{id ? '保存修改' : '创建目标'}}</view>
+    </view>
+  </scroll-view>
+</view>

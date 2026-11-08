@@ -1,0 +1,7 @@
+<view class="ctb {{hidden ? 'ctb-hidden' : ''}}">
+  <view class="ctb-item {{selected === index ? 'act' : ''}}"
+        wx:for="{{list}}" wx:key="pagePath" data-index="{{index}}" bindtap="switchTab">
+    <text class="ctb-icon">{{item.icon}}</text>
+    <text class="ctb-text">{{item.text}}</text>
+  </view>
+</view>

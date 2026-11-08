@@ -1,0 +1,23 @@
+/* 组件样式隔离，页面样式不会进来，自带一份 */
+.overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.4); z-index: 2500; display: flex; align-items: flex-end; }
+.sheet { background: #FFFFFF; width: 100%; box-sizing: border-box; border-radius: 40rpx 40rpx 0 0; padding: 40rpx 40rpx calc(40rpx + env(safe-area-inset-bottom)); }
+.gf-inner { min-height: 100%; }
+.gf-tip { background: linear-gradient(135deg, rgba(245,166,35,.1), rgba(255,138,92,.06)); border: 2rpx dashed rgba(245,166,35,.5); border-radius: 18rpx; padding: 20rpx 24rpx; margin-bottom: 28rpx; }
+.gf-tip-title { font-size: 27rpx; font-weight: 700; color: #B26A00; margin-bottom: 8rpx; }
+.gf-tip-txt { font-size: 23rpx; color: #6B6560; line-height: 1.65; }
+.sheet-title { font-size: 34rpx; font-weight: 700; margin-bottom: 32rpx; display: flex; justify-content: space-between; color: #2C2A28; }
+.sheet-title .x { color: #6B6560; padding: 0 10rpx; }
+.field { margin-bottom: 28rpx; }
+.lb { font-size: 26rpx; color: #6B6560; margin-bottom: 12rpx; }
+input { width: 100%; box-sizing: border-box; height: 88rpx; padding: 22rpx 24rpx; border: 3rpx solid #EFE4D8; border-radius: 20rpx; background: #FFF8EF; font-size: 30rpx; color: #2C2A28; }
+.picker { width: 100%; box-sizing: border-box; padding: 22rpx 24rpx; border: 3rpx solid #EFE4D8; border-radius: 20rpx; background: #FFF8EF; font-size: 30rpx; color: #2C2A28; }
+.emoji-row { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.emoji-row .e { width: 84rpx; height: 84rpx; font-size: 44rpx; border-radius: 20rpx; border: 3rpx solid #EFE4D8; background: #FFF8EF; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.emoji-row .e.sel { border-color: #F5A623; background: rgba(245,166,35,.12); }
+.color-row { display: flex; gap: 20rpx; }
+.color-row .c { width: 64rpx; height: 64rpx; border-radius: 50%; border: 4rpx solid transparent; box-sizing: border-box; }
+.color-row .c.sel { border-color: #2C2A28; }
+.btn { display: flex; align-items: center; justify-content: center; padding: 22rpx 40rpx; border-radius: 20rpx; font-size: 30rpx; font-weight: 600; box-sizing: border-box; }
+.btn:active { transform: scale(.96); }
+.btn-primary { background: linear-gradient(135deg, #F5A623, #FF8A5C); color: #fff; box-shadow: 0 8rpx 20rpx rgba(245,166,35,.32); }
+.btn-block { width: 100%; }

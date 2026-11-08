@@ -1,0 +1,13 @@
+# 微信个人/编译缓存类（官方建议不入库）
+project.private.config.json
+miniprogram_npm/
+node_modules/
+
+# 杂项
+*.log
+*.xlsx
+*.zip
+.DS_Store
+Thumbs.db
+test_out*
+tr.log

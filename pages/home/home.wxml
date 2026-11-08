@@ -1,0 +1,96 @@
+<!-- 首页 -->
+<guide show="{{showGuide}}" bind:close="closeGuide"/>
+<!-- 分享卡片图离屏画布（不显示，仅 onReady 画一次） -->
+<canvas type="2d" id="shareCv" style="position:fixed;left:-9999px;top:0;width:500px;height:400px;"></canvas>
+
+<view class="wrap">
+
+  <!-- 总资产 -->
+  <view class="hero">
+    <view class="h-top">
+      <text class="h-label">小荷包累计已存</text>
+      <text class="h-eye" bindtap="toggleHide">{{hide ? '🙈' : '👁'}}</text>
+    </view>
+    <view class="amount" bindtap="toggleHide">{{totalTxt}}</view>
+    <view class="h-strip">
+      <view class="hs"><text class="hs-b">+{{monthTxt}}</text><text class="hs-l">本月存入</text></view>
+      <view class="hs"><text class="hs-b">{{streak}} 天</text><text class="hs-l">连续打卡</text></view>
+      <view class="hs hs-link" bindtap="goStats"><text class="hs-b">{{assetsTxt}} ›</text><text class="hs-l">钱包余额</text></view>
+    </view>
+  </view>
+
+  <!-- 新用户引导 -->
+  <view class="card" wx:if="{{!hasGoals}}">
+    <view class="card-title">🚀 三步开始存钱</view>
+    <view class="g-step">1️⃣ 去「存钱」页建个小目标（🎯 管理目标），比如换手机 ¥6000</view>
+    <view class="g-step">2️⃣ 每天在「存钱」页一键存一笔，🔥连续天数别断</view>
+    <view class="g-step">3️⃣ 点首页「💼 钱包余额」去设账户余额，记账自动扣款看得见</view>
+    <view class="btn btn-ghost btn-sm" bindtap="openGuide" style="margin-top:16rpx">📖 看完整使用指引</view>
+  </view>
+
+  <!-- 进行中目标 -->
+  <view class="card">
+    <view class="card-title">🎯 进行中的目标
+      <text class="more" bindtap="goGoals">全部 ›</text>
+    </view>
+    <block wx:if="{{act.length}}">
+      <view class="goal-card" wx:for="{{act}}" wx:key="id" bindtap="goGoal" data-id="{{item.id}}" style="border-left-color:{{item.color}}">
+        <text class="g-icon">{{item.icon}}</text>
+        <view class="g-body">
+          <view class="g-name">{{item.name}}</view>
+          <view class="pbar"><view class="fill" style="{{item.barStyle}}"></view></view>
+          <view class="g-sub">{{item.savedTxt}} / {{item.targetTxt}}{{item.remainDays != null ? ' · 还剩' + item.remainDays + '天' : ''}}</view>
+        </view>
+      </view>
+    </block>
+    <view class="empty" wx:elif="{{!hasGoals}}">
+      <view class="e-ico">🎯</view>
+      <view class="e-txt">还没有目标，先定一个小目标吧</view>
+      <view class="btn btn-primary btn-sm" bindtap="goGoals">新建目标</view>
+    </view>
+  </view>
+
+  <!-- 数据备份与导出 -->
+  <view class="card">
+    <view class="card-title">🔐 数据备份 <text class="more">{{locked ? '未解锁' : '已解锁'}}</text></view>
+    <view class="cs-status">
+      <text class="cs-dot {{locked ? '' : 'on'}}"></text>
+      <text class="cs-txt">{{locked ? '分享后可用：本地备份节点 + 账单导出' : '数据只存本机 · 本地节点 ' + snapCount + '/' + maxSnaps}}</text>
+      <text class="cs-refresh" wx:if="{{!locked}}" bindtap="backupNow">⟳ 备份</text>
+    </view>
+    <view class="cs-lock" wx:if="{{locked}}">
+      <view class="cs-lock-txt">把存钱罐分享给一位朋友（或发给自己），回来即可解锁：本地备份节点 + 导出账单。</view>
+      <button class="btn btn-primary btn-block" open-type="share" style="margin-top:16rpx">📤 分享解锁备份与导出</button>
+    </view>
+    <view class="cs-warn" bindtap="openCacheTip">
+      <text class="cs-warn-ico">⚠️</text>
+      <text class="cs-warn-txt">清理小程序缓存或删除小程序会清空全部数据！请及时「⟳ 备份」或「📊 导出账单」，点击查看安全指南</text>
+    </view>
+    <view class="cs-grid">
+      <view class="cs-item" bindtap="exportBills">📊 导出</view>
+      <view class="cs-item" bindtap="openSnaps">🗂️ 节点</view>
+      <view class="cs-item" bindtap="dedupeData">♻️ 去重</view>
+      <view class="cs-item" bindtap="clearData">🧹 清空</view>
+      <view class="cs-item" bindtap="editQuicks">⚡ 金额</view>
+      <button class="cs-item" open-type="feedback">💡 建议</button>
+      <button class="cs-item" open-type="share">📤 分享</button>
+      <view class="cs-item" bindtap="openGuide">📖 指引</view>
+    </view>
+  </view>
+
+  <!-- 本地备份节点 -->
+  <view class="overlay" wx:if="{{showSnaps}}" bindtap="closeSnaps">
+    <scroll-view class="sheet" scroll-y scroll-with-animation catchtap="noop" style="{{sheetStyle}}"><view class="sheet-inner">
+      <view class="sheet-title">🗂️ 本地备份节点<text class="x" bindtap="closeSnaps">✕</text></view>
+      <view class="g-sub" style="margin-bottom:16rpx">在这台手机上保留最近 {{maxSnaps}} 个备份节点，可随时回滚；每次恢复前当前数据会自动存为新节点，可反悔。</view>
+      <view class="snap-row" wx:for="{{localSnaps}}" wx:key="id">
+        <view class="snap-l"><view class="snap-time">{{item.time}}</view><view class="snap-label">{{item.label}}</view></view>
+        <view class="snap-acts">
+          <text class="snap-btn" bindtap="snapRestoreLocal" data-id="{{item.id}}">⬇ 恢复</text>
+          <text class="snap-btn del" bindtap="snapDeleteLocal" data-id="{{item.id}}">🗑</text>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{!localSnaps.length}}"><view class="e-ico">💾</view><view class="e-txt">还没有备份节点，点上方「⟳ 备份」生成</view></view>
+    </view></scroll-view>
+  </view>
+</view>

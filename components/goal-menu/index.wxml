@@ -1,0 +1,20 @@
+<view class="overlay" wx:if="{{show}}" bindtap="close">
+  <view class="sheet" style="{{sheetStyle}}" catchtap="noop">
+    <view class="sheet-title">{{g.icon}} {{g.name}}<text class="x" bindtap="close">✕</text></view>
+    <block wx:if="{{!showDel}}">
+      <view class="stack">
+        <view class="btn btn-ghost btn-block" bindtap="edit">✏️ 编辑目标</view>
+        <view class="btn btn-ghost btn-block" wx:if="{{!archived}}" bindtap="archive">📦 归档（不计入总额）</view>
+        <view class="btn btn-ghost btn-block" wx:else bindtap="restore">♻️ 恢复目标</view>
+        <view class="btn btn-danger btn-block" bindtap="askDelete">🗑️ 删除目标{{n ? '（连带 ' + n + ' 条打卡）' : ''}}</view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="g-sub" style="margin-bottom:28rpx">将同时删除该目标下 <text class="red-b">{{n}}</text> 条打卡记录，无法恢复。确定删除？</view>
+      <view class="row" style="gap:16rpx">
+        <view class="btn btn-ghost" style="flex:1" bindtap="cancelDelete">取消</view>
+        <view class="btn btn-danger" style="flex:1" bindtap="doDelete">确认删除</view>
+      </view>
+    </block>
+  </view>
+</view>

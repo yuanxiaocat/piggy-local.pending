@@ -1,0 +1,10 @@
+.goal-card.archived { opacity: .55; }
+.g-more { width: 56rpx; height: 56rpx; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; color: var(--ink-2); font-size: 32rpx; flex: 0 0 auto; font-weight: 700; }
+.g-more:active { background: var(--line); }
+/* 新建目标提示：搭配支付宝小荷包 */
+.gf-tip { background: linear-gradient(135deg, rgba(245,166,35,.1), rgba(255,138,92,.06)); border: 2rpx dashed rgba(245,166,35,.5); border-radius: 18rpx; padding: 20rpx 24rpx; margin-bottom: 28rpx; }
+.gf-tip-title { font-size: 27rpx; font-weight: 700; color: #B26A00; margin-bottom: 8rpx; }
+.gf-tip-txt { font-size: 23rpx; color: var(--ink-2); line-height: 1.65; }
+.red-b { color: var(--red); font-weight: 700; }
+.sheet-title { font-size: 34rpx; font-weight: 700; margin-bottom: 32rpx; display: flex; justify-content: space-between; }
+.sheet-title .x { color: var(--ink-2); padding: 0 10rpx; }

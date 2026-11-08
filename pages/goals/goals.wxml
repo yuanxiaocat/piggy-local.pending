@@ -1,0 +1,91 @@
+<view class="wrap">
+  <view class="btn btn-primary btn-block" bindtap="newGoal" style="margin-bottom:28rpx"> 新建目标</view>
+
+  <block wx:if="{{list.length}}">
+    <view class="goal-card" wx:for="{{list}}" wx:key="id" bindtap="goDetail" bindlongpress="longPress" data-id="{{item.id}}" style="border-left-color:{{item.color}}">
+      <text class="g-icon">{{item.icon}}</text>
+      <view class="g-body">
+        <view class="row between">
+          <text class="g-name">{{item.name}}</text>
+          <text class="badge badge-done" wx:if="{{item.doneBadge}}">🎉 已达成</text>
+        </view>
+        <view class="pbar"><view class="fill" style="{{item.barStyle}}"></view></view>
+        <view class="g-sub">{{item.savedTxt}} / {{item.targetTxt}}</view>
+      </view>
+      <view class="g-more" catchtap="openMenuBtn" data-id="{{item.id}}">⋯</view>
+    </view>
+  </block>
+  <view class="empty" wx:elif="{{!hasData}}">
+    <view class="e-ico">🎯</view>
+    <view class="e-txt">还没有目标，先定一个小目标吧</view>
+  </view>
+
+  <block wx:if="{{arch.length}}">
+    <view class="card-title" style="margin-top:36rpx">📦 已归档 <text class="more">长按可恢复</text></view>
+    <view class="goal-card archived" wx:for="{{arch}}" wx:key="id" bindlongpress="longPress" data-id="{{item.id}}">
+      <text class="g-icon">{{item.icon}}</text>
+      <view class="g-body"><view class="g-name">{{item.name}}</view></view>
+    </view>
+  </block>
+
+  <!-- 新建/编辑表单弹窗 -->
+  <view class="overlay" wx:if="{{showForm}}" bindtap="closeForm">
+    <scroll-view class="sheet" scroll-y scroll-with-animation scroll-into-view="{{siv}}" catchtap="noop" style="{{sheetStyle}}"><view class="sheet-inner">
+      <view class="sheet-title">{{fId ? '编辑目标' : '新建目标'}}<text class="x" bindtap="closeForm">✕</text></view>
+      <view class="gf-tip" wx:if="{{!fId}}">
+        <view class="gf-tip-title">💡 搭配支付宝小荷包更香</view>
+        <view class="gf-tip-txt">去支付宝搜「小荷包」，建一个同名存钱目标把真钱放进去；这边记目标和进度，小荷包负责替你守住这笔钱——记账、钱包、目标存款三本账一处看清全部资产。</view>
+      </view>
+      <view id="f1" bindtap="onFieldFocus" data-f="f1" class="field">
+        <view class="lb">名称（≤20 字，必填）</view>
+        <input adjust-position="{{false}}" maxlength="20" placeholder="比如：换一部手机" value="{{fName}}" bindinput="onName" />
+      </view>
+      <view id="f2" bindtap="onFieldFocus" data-f="f2" class="field">
+        <view class="lb">目标金额（元，必填 &gt;0）</view>
+        <input adjust-position="{{false}}" type="digit" placeholder="6000" value="{{fTarget}}" bindinput="onTarget" />
+      </view>
+      <view id="f3" bindtap="onFieldFocus" data-f="f3" class="field">
+        <view class="lb">期限（可选）</view>
+        <picker mode="date" value="{{fDeadline}}" bindchange="onDeadline">
+          <view class="picker">{{fDeadline || '点击选择日期'}}</view>
+        </picker>
+      </view>
+      <view id="f4" bindtap="onFieldFocus" data-f="f4" class="field">
+        <view class="lb">图标</view>
+        <view class="emoji-row">
+          <view class="e {{fIconIdx === index ? 'sel' : ''}}" wx:for="{{icons}}" wx:key="*this" bindtap="onIcon" data-idx="{{index}}">{{item}}</view>
+        </view>
+      </view>
+      <view id="f5" bindtap="onFieldFocus" data-f="f5" class="field">
+        <view class="lb">颜色</view>
+        <view class="color-row">
+          <view class="c {{fColorIdx === index ? 'sel' : ''}}" wx:for="{{colors}}" wx:key="*this" bindtap="onColor" data-idx="{{index}}" style="background:{{item}}"></view>
+        </view>
+      </view>
+      <view class="btn btn-primary btn-block" bindtap="saveGoal">{{fId ? '保存修改' : '创建目标'}}</view>
+    </view>
+    </scroll-view>
+  </view>
+
+  <!-- 操作菜单弹层（页面内，不用原生 ActionSheet 避免叠加卡死） -->
+  <view class="overlay" wx:if="{{showMenu}}" bindtap="closeMenu">
+    <scroll-view class="sheet" scroll-y scroll-with-animation scroll-into-view="{{siv}}" catchtap="noop" style="{{sheetStyle}}"><view class="sheet-inner">
+      <view class="sheet-title">{{menuIcon}} {{menuName}}<text class="x" bindtap="closeMenu">✕</text></view>
+      <block wx:if="{{!showDel}}">
+        <view class="stack">
+          <view class="btn btn-ghost btn-block" bindtap="editFromMenu">✏️ 编辑目标</view>
+          <view class="btn btn-ghost btn-block" wx:if="{{!menuArchived}}" bindtap="doArchive">📦 归档（不计入总额）</view>
+          <view class="btn btn-ghost btn-block" wx:else bindtap="doRestore">♻️ 恢复目标</view>
+          <view class="btn btn-danger btn-block" bindtap="askDelete">🗑️ 删除目标{{menuN ? '（连带 ' + menuN + ' 条打卡）' : ''}}</view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="g-sub" style="margin-bottom:28rpx">将同时删除该目标下 <text class="red-b">{{menuN}}</text> 条打卡记录，无法恢复。确定删除？</view>
+        <view class="row" style="gap:16rpx">
+          <view class="btn btn-ghost" style="flex:1" bindtap="cancelDelete">取消</view>
+          <view class="btn btn-danger" style="flex:1" bindtap="doDelete">确认删除</view>
+        </view>
+      </block>
+    </view></scroll-view>
+  </view>
+</view>

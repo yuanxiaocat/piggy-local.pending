@@ -1,0 +1,110 @@
+<view class="wrap">
+  <!-- 今日打卡：选目标 + 引导 + 一键存 -->
+  <view class="nudge">
+    <view class="nud-pick-row">
+      <picker range="{{goalNames}}" value="{{selIdx}}" bindchange="onSelGoal">
+        <view class="goal-tag big">{{goalNames[selIdx]}} ▾</view>
+      </picker>
+      <view class="nud-mgr" bindtap="goGoals">🎯 管理目标 ›</view>
+    </view>
+    <view class="nud-row1">
+      <text class="nud-ico">{{nudge.icon}}</text>
+      <view class="nud-main">
+        <view class="nud-title">{{nudge.title}}</view>
+        <view class="nud-sub">{{nudge.sub}}</view>
+      </view>
+    </view>
+    <view class="nud-bar" wx:if="{{nudge.pctW}}">
+      <view class="pbar"><view class="fill" style="{{nudge.barStyle}}"></view></view>
+    </view>
+    <view class="nud-nums" wx:if="{{nudge.remainTxt}}">
+      <text class="nn"><text class="nn-b">{{nudge.remainTxt}}</text><text class="nn-l">还差</text></text>
+      <text class="nn" wx:if="{{nudge.needTxt}}"><text class="nn-b">{{nudge.needTxt}}</text><text class="nn-l">日均需存</text></text>
+      <text class="nn" wx:if="{{nudge.daysTxt}}"><text class="nn-b">{{nudge.daysTxt}}</text><text class="nn-l">剩余天数</text></text>
+    </view>
+    <!-- 一键存：目标已选，直接扣款入账（余额不足会被拦下） -->
+    <view class="quick-row nud-quicks">
+      <view class="chip" wx:for="{{quicks}}" wx:key="f" bindtap="quickSave" data-amount="{{item.f}}">{{item.txt}}</view>
+      <view class="chip chip-custom" bindtap="todayCheckin">⌨️ 自定义</view>
+    </view>
+    <view class="wrow">
+      <text class="wlb">扣款自</text>
+      <picker range="{{wNames}}" value="{{wIdx}}" bindchange="onQuickWallet">
+        <view class="goal-tag">{{wNames[wIdx]}} ▾</view>
+      </picker>
+      <text class="nud-done" wx:if="{{todayAmtTxt}}">今日已存 {{todayAmtTxt}} ✅</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="cal-head">
+      <view class="nav" bindtap="prev">‹</view>
+      <text>{{yLabel}}</text>
+      <view class="nav {{canNext ? '' : 'dis'}}" bindtap="next">›</view>
+    </view>
+    <view class="cal-grid">
+      <view class="cal-cell dow" wx:for="{{['一','二','三','四','五','六','日']}}" wx:key="*this">{{item}}</view>
+      <view class="cal-cell {{item.cls}} {{item.blank ? 'blank' : ''}}" wx:for="{{cells}}" wx:key="index"
+            bindtap="pick" data-cell="{{item}}">
+        <text>{{item.d}}</text>
+        <text class="amt" wx:if="{{item.amtShow}}">{{item.amtShow}}</text>
+      </view>
+    </view>
+    <view class="row between" style="margin-top:24rpx">
+      <text class="sub">本月打卡 {{doneDays}} 天 · 共 {{monthTotalTxt}}</text>
+    </view>
+    <view class="fire">🔥 当前连续 <text class="b">{{streak}}</text> 天（最长 {{longest}}）</view>
+    <view class="row" style="margin-top:24rpx;gap:16rpx">
+      <view class="btn btn-ghost" style="flex:1" bindtap="retroactive">补打卡</view>
+      <view class="btn btn-primary" style="flex:2" bindtap="todayCheckin">{{todayAmt ? '今日已存 ' + todayAmtTxt + ' · 再存一笔' : '自定义金额打卡'}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">🧾 最近打卡</view>
+    <view class="txn" wx:for="{{recent}}" wx:key="id" bindlongpress="delRecent" data-id="{{item.id}}">
+      <view class="t-ico">{{item.icon}}</view>
+      <view class="t-body">
+        <view class="t-cat">{{item.name}}</view>
+        <view class="t-note">{{item.date}}{{item.note ? ' · ' + item.note : ''}}</view>
+      </view>
+      <view class="t-amt t-in">{{item.amtTxt}}</view>
+    </view>
+    <view class="empty" wx:if="{{!recent.length}}"><view class="e-ico">📝</view><view class="e-txt">今天还没有给小荷包存钱哦</view></view>
+  </view>
+
+  <!-- 打卡弹窗 -->
+  <view class="overlay" wx:if="{{showDep}}" bindtap="closeDep">
+    <scroll-view class="sheet" scroll-y scroll-with-animation scroll-into-view="{{siv}}" catchtap="noop" style="{{sheetStyle}}"><view class="sheet-inner">
+      <view class="sheet-title">存一笔<text class="x" bindtap="closeDep">✕</text></view>
+      <view id="f1" bindtap="onFieldFocus" data-f="f1" class="field">
+        <view class="lb">存入目标</view>
+        <picker range="{{goalNames}}" value="{{depGoalIdx}}" bindchange="onGoal">
+          <view class="picker">{{goalNames[depGoalIdx]}}</view>
+        </picker>
+      </view>
+      <view id="f2" bindtap="onFieldFocus" data-f="f2" class="field">
+        <view class="lb">金额（元）</view>
+        <input adjust-position="{{false}}" type="digit" placeholder="20.00" value="{{depAmount}}" bindinput="onAmt" focus="{{showDep}}" />
+      </view>
+      <view id="f3" bindtap="onFieldFocus" data-f="f3" class="field">
+        <view class="lb">日期</view>
+        <picker mode="date" value="{{depDate}}" end="{{todayStr}}" bindchange="onDate">
+          <view class="picker">{{depDate}}</view>
+        </picker>
+      </view>
+      <view id="f4" bindtap="onFieldFocus" data-f="f4" class="field">
+        <view class="lb">付款账户（自动扣余额）</view>
+        <picker range="{{wNames}}" value="{{depWIdx}}" bindchange="onWallet">
+          <view class="picker">{{wNames[depWIdx]}}</view>
+        </picker>
+      </view>
+      <view id="f5" bindtap="onFieldFocus" data-f="f5" class="field">
+        <view class="lb">备注（选填）</view>
+        <input adjust-position="{{false}}" maxlength="30" placeholder="省下的咖啡钱" value="{{depNote}}" bindinput="onNote" />
+      </view>
+      <view class="btn btn-primary btn-block" bindtap="submitDep">存入</view>
+    </view>
+    </scroll-view>
+  </view>
+</view>

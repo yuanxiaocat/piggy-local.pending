@@ -1,0 +1,74 @@
+<view class="wrap" wx:if="{{!missing}}">
+  <view class="row" style="margin-bottom:24rpx">
+    <view class="btn btn-ghost btn-sm" bindtap="goBack">‹ 返回</view>
+    <text class="title">{{goal.icon}} {{goal.name}}</text>
+    <view class="g-more" style="margin-left:auto" bindtap="openGoalMenu">⋯</view>
+  </view>
+
+  <!-- 大进度卡 -->
+  <view class="card center">
+    <view class="ring-wrap">
+      <view class="ring" style="{{ringStyle}}">
+        <view class="ring-hole">
+          <view class="ring-pct">{{pct}}%</view>
+        </view>
+      </view>
+    </view>
+    <view class="big-num">{{savedTxt}} <text class="of">/ {{targetTxt}}</text></view>
+    <view class="g-sub" style="margin-top:12rpx">
+      <text wx:if="{{etaTxt}}">{{etaTxt}} · </text>
+      <text wx:if="{{deadlineTxt}}" class="{{overdue ? 'red' : ''}}">{{deadlineTxt}}{{overdue ? '（已逾期）' : ''}}</text>
+    </view>
+    <view class="need-tip" wx:if="{{needLine}}">💪 {{needLine}}</view>
+  </view>
+
+  <!-- 流水 -->
+  <view class="card">
+    <view class="card-title">📋 存钱流水（{{total}} 笔）
+      <picker range="{{months}}" bindchange="onMonthPick" wx:if="{{months.length > 1}}">
+        <text class="more">{{listMonth}} ▾</text>
+      </picker>
+    </view>
+    <view class="txn" wx:for="{{items}}" wx:key="id" bindlongpress="delItem" data-id="{{item.id}}">
+      <view class="t-ico">💰</view>
+      <view class="t-body">
+        <view class="t-cat">{{item.date}}</view>
+        <view class="t-note" wx:if="{{item.note}}">{{item.note}}</view>
+      </view>
+      <view class="t-amt t-in">{{item.amtTxt}}</view>
+    </view>
+    <view class="empty" wx:if="{{!items.length}}">
+      <view class="e-ico">💸</view>
+      <view class="e-txt">{{ymFilter === 'all' ? '还没有往里存过钱' : '该月没有存入记录'}}</view>
+    </view>
+  </view>
+
+  <view class="fab" bindtap="deposit">＋</view>
+
+  <!-- 存入弹窗 -->
+  <view class="overlay" wx:if="{{showDep}}" bindtap="closeDep">
+    <scroll-view class="sheet" scroll-y scroll-with-animation scroll-into-view="{{siv}}" catchtap="noop" style="{{sheetStyle}}"><view class="sheet-inner">
+      <view class="sheet-title">存入「{{goal.name}}」<text class="x" bindtap="closeDep">✕</text></view>
+      <view id="f1" bindtap="onFieldFocus" data-f="f1" class="field">
+        <view class="lb">金额（元）</view>
+        <input adjust-position="{{false}}" type="digit" placeholder="20.00" value="{{depAmount}}" bindinput="onAmt" />
+      </view>
+      <view id="f2" bindtap="onFieldFocus" data-f="f2" class="field">
+        <view class="lb">付款账户（自动扣余额）</view>
+        <picker range="{{wNames}}" value="{{depWIdx}}" bindchange="onDepWallet">
+          <view class="picker">{{wNames[depWIdx]}}</view>
+        </picker>
+      </view>
+      <view id="f3" bindtap="onFieldFocus" data-f="f3" class="field">
+        <view class="lb">备注（选填）</view>
+        <input adjust-position="{{false}}" maxlength="30" placeholder="省下的咖啡钱" value="{{depNote}}" bindinput="onNote" />
+      </view>
+      <view class="btn btn-primary btn-block" bindtap="submitDep">存入</view>
+    </view>
+    </scroll-view>
+  </view>
+</view>
+<view class="wrap" wx:else><view class="empty"><view class="e-ico">❓</view><view class="e-txt">目标不存在</view></view></view>
+
+<goal-menu id="gmenu" kbH="{{kbH}}" bind:changed="afterMenuChange" bind:edit="editGoal" bind:opened="menuOpened" bind:closed="menuClosed"/>
+<goal-form id="gform" kbH="{{kbH}}" bind:saved="refresh"/>

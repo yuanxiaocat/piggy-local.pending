@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "目标详情",
+  "usingComponents": {
+    "goal-menu": "/components/goal-menu/index",
+    "goal-form": "/components/goal-form/index"
+  }
+}

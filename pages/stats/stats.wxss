@@ -1,0 +1,60 @@
+.metrics { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.metric { width: calc((100% - 16rpx) / 2); background: var(--bg); border-radius: 20rpx; padding: 20rpx 24rpx; box-sizing: border-box; }
+.mk { font-size: 22rpx; color: var(--ink-2); }
+.mv { font-size: 32rpx; font-weight: 700; margin-top: 4rpx; font-variant-numeric: tabular-nums; }
+.green { color: var(--green); } .red { color: var(--red); }
+.seg.mini { width: 320rpx; }
+.card-title .more { font-size: 24rpx; color: var(--brand); }
+.f26 { font-size: 26rpx; }
+.money { font-size: 24rpx; color: var(--ink-2); }
+.g-sub { font-size: 24rpx; color: var(--ink-2); }
+.bar { position: relative; }
+.bar .tip { position: absolute; top: -32rpx; left: 50%; transform: translateX(-50%); font-size: 18rpx; color: var(--ink-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 12rpx 24rpx; margin-top: 20rpx; font-size: 24rpx; color: var(--ink-2); }
+.legend view { display: flex; align-items: center; gap: 8rpx; }
+.legend .dot { width: 18rpx; height: 18rpx; border-radius: 6rpx; }
+
+/* 徽章 */
+.badges { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.badge-item { width: calc((100% - 32rpx) / 3); background: var(--bg); border: 3rpx solid var(--line); border-radius: 24rpx; padding: 20rpx 12rpx; text-align: center; box-sizing: border-box; }
+.badge-item.unlocked { border-color: var(--brand); }
+.badge-item.locked { opacity: .45; }
+.badge-item .b-ico { font-size: 44rpx; }
+.badge-item .b-name { font-size: 24rpx; font-weight: 700; margin-top: 6rpx; }
+.badge-item .b-desc { font-size: 20rpx; color: var(--ink-2); margin-top: 4rpx; }
+.badge-item .b-name, .badge-item .b-desc { word-break: break-all; }
+
+/* 数据备份与导出（现位于首页） */
+/* 微信原生 button 默认 width:184px，会撑破网格导致第二行叠出卡片——强制重置 */
+
+/* 历史备份节点 */
+
+/* 钱包卡 */
+.wallet-card { background: var(--card); border-radius: 28rpx; padding: 32rpx; margin-bottom: 28rpx; box-shadow: 0 4rpx 24rpx rgba(63, 169, 106, .12); border: 3rpx solid rgba(63, 169, 106, .25); }
+.wc-top { display: flex; justify-content: space-between; align-items: center; }
+.wc-label { font-size: 24rpx; color: var(--ink-2); }
+.wc-grand { font-size: 48rpx; font-weight: 700; letter-spacing: -1rpx; margin: 4rpx 0; font-variant-numeric: tabular-nums; }
+.wc-sub { font-size: 24rpx; color: var(--ink-2); }
+.wc-arrow { font-size: 28rpx; color: var(--ink-2); }
+.wc-acc { display: flex; align-items: center; gap: 20rpx; padding: 22rpx 4rpx; border-top: 2rpx solid var(--line); }
+.wc-ico { width: 72rpx; height: 72rpx; border-radius: 20rpx; display: flex; align-items: center; justify-content: center; font-size: 36rpx; }
+.wc-body { flex: 1; min-width: 0; }
+.wc-name { font-size: 29rpx; font-weight: 600; }
+.wc-tip { font-size: 20rpx; color: var(--ink-2); opacity: .7; }
+.wc-right { text-align: right; }
+.wc-bal { font-size: 30rpx; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wc-tr { font-size: 22rpx; color: var(--green); font-weight: 600; }
+.wc-add { text-align: center; padding: 22rpx 0; border-top: 2rpx solid var(--line); color: var(--brand); font-size: 27rpx; font-weight: 600; }
+.tr-swap { text-align: center; font-size: 24rpx; color: var(--blue); padding: 8rpx 0 20rpx; }
+.neg-btn { flex: 0 0 auto; color: var(--red); border: 2rpx solid rgba(229, 96, 77, .4); background: rgba(229, 96, 77, .06); }
+.type-tip { font-size: 21rpx; color: var(--ink-2); margin-top: 10rpx; line-height: 1.5; }
+/* 新增账户：类型分段 + 快捷名称 */
+.wk-seg { background: var(--line); border-radius: 18rpx; padding: 6rpx; gap: 6rpx; }
+.wk-seg .s { flex: 1; text-align: center; padding: 16rpx 0; border-radius: 14rpx; font-size: 26rpx; color: var(--ink-2); }
+.wk-seg .s.sel { background: var(--card); color: var(--ink); font-weight: 700; box-shadow: 0 2rpx 8rpx rgba(0,0,0,.06); }
+.sug-row { display: flex; flex-wrap: wrap; gap: 14rpx; margin-top: 16rpx; }
+.sug-chip { padding: 10rpx 26rpx; border-radius: 999rpx; background: var(--bg); border: 2rpx solid var(--line); font-size: 24rpx; color: var(--ink-2); }
+.sug-chip:active { border-color: var(--brand); color: var(--brand); background: rgba(245, 166, 35, .08); }
+.sheet-title { font-size: 34rpx; font-weight: 700; margin-bottom: 32rpx; display: flex; justify-content: space-between; }
+.sheet-title .x { color: var(--ink-2); padding: 0 10rpx; }
+.sheet input { border: 3rpx solid var(--line); border-radius: 20rpx; padding: 22rpx 24rpx; background: var(--bg); font-size: 30rpx; box-sizing: border-box; }

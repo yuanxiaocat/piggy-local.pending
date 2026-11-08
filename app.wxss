@@ -1,0 +1,143 @@
+/* app.wxss — 全局样式 token + 通用组件（对应 Web 版 theme/components） */
+page{
+  --brand:#F5A623; --green:#3FA96A; --red:#E5604D; --blue:#4A90D9;
+  --bg:#FFF8EF; --card:#FFFFFF; --ink:#2C2A28; --ink-2:#6B6560; --line:#EFE4D8;
+  /* 注意：page 背景不可用 fixed 渐变——分享面板/键盘弹出改变视口时会整屏重绘抖动 */
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.wrap{padding:28rpx 26rpx 170rpx}
+.card{background:var(--card);border-radius:30rpx;padding:32rpx;margin-bottom:26rpx;box-shadow:0 6rpx 28rpx rgba(120,90,50,.07)}
+.card-title{font-size:30rpx;font-weight:700;margin-bottom:24rpx;display:flex;align-items:center;gap:14rpx}
+.card-title::before{content:'';width:8rpx;height:30rpx;border-radius:99rpx;background:linear-gradient(180deg,var(--brand),#FF8A5C);margin-right:14rpx;flex:0 0 auto}
+.card-title .more{font-size:24rpx;color:var(--ink-2);font-weight:400;margin-left:auto}
+.card-title .seg{margin-left:auto}
+.card-title .goal-tag{margin-left:auto}
+.card-title picker{margin-left:auto}
+.row{display:flex;align-items:center;gap:16rpx}
+.between{justify-content:space-between}
+.stack{display:flex;flex-direction:column;gap:16rpx}
+
+/* 按钮 */
+.btn{display:flex;align-items:center;justify-content:center;gap:8rpx;padding:22rpx 40rpx;border-radius:20rpx;font-size:30rpx;font-weight:600;box-sizing:border-box}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#FF8A5C);color:#fff;box-shadow:0 8rpx 20rpx rgba(245,166,35,.32)}
+.btn-ghost{background:var(--line);color:var(--ink)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-block{width:100%}
+.btn-sm{padding:12rpx 26rpx;font-size:24rpx;border-radius:16rpx}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--brand),#FF8A5C);color:#fff;border-radius:28rpx;padding:40rpx;margin-bottom:28rpx;box-shadow:0 12rpx 40rpx rgba(245,166,35,.35)}
+.hero .label{font-size:26rpx;opacity:.9}
+.hero .amount{font-size:64rpx;font-weight:700;letter-spacing:-1rpx;margin:10rpx 0 22rpx;font-variant-numeric:tabular-nums}
+.hero .sub{display:flex;gap:32rpx;font-size:26rpx}
+.hero .sub .b{font-weight:700;font-size:30rpx}
+
+/* 目标卡 */
+.goal-card{display:flex;align-items:center;gap:24rpx;padding:28rpx 30rpx;background:var(--card);border-radius:28rpx;border-left:8rpx solid var(--brand);box-shadow:0 6rpx 24rpx rgba(120,90,50,.07);margin-bottom:20rpx}
+.goal-card:active{transform:scale(.985)}
+.goal-card .g-icon{font-size:44rpx;width:84rpx;height:84rpx;border-radius:24rpx;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.goal-card .g-body{flex:1;min-width:0}
+.goal-card .g-name{font-size:30rpx;font-weight:600}
+.g-sub{font-size:24rpx;color:var(--ink-2);margin-top:6rpx}
+.pbar{height:16rpx;background:var(--line);border-radius:999rpx;overflow:hidden;margin:12rpx 0 4rpx}
+/* width:0 兑底：万一内联 barStyle 丢失，绝不能再撑成满条（旧 bug 现象） */
+.pbar .fill{width:0;height:100%;border-radius:999rpx;background:var(--brand);transition:width .5s}
+.badge{display:inline-flex;padding:4rpx 20rpx;border-radius:999rpx;font-size:22rpx;font-weight:600}
+.badge-done{background:rgba(63,169,106,.15);color:var(--green)}
+.badge-warn{background:rgba(229,96,77,.12);color:var(--red)}
+
+/* 快捷金额 */
+.quick-row{display:flex;gap:16rpx}
+.quick-row .chip{flex:1;padding:26rpx 0;border-radius:22rpx;background:var(--bg);border:3rpx solid var(--line);font-size:28rpx;font-weight:600;text-align:center;transition:all .15s}
+.quick-row .chip:active{border-color:var(--brand);color:var(--brand);background:rgba(245,166,35,.09);transform:scale(.96)}
+
+/* 流水 */
+.day-head{display:flex;justify-content:space-between;font-size:24rpx;color:var(--ink-2);padding:14rpx 4rpx 6rpx;font-variant-numeric:tabular-nums}
+.txn{display:flex;align-items:center;gap:20rpx;padding:22rpx 4rpx;border-top:2rpx solid var(--line)}
+.txn:active{background:rgba(245,166,35,.05)}
+.txn .t-ico{width:72rpx;height:72rpx;border-radius:22rpx;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:34rpx;flex:0 0 auto}
+.txn .t-body{flex:1;min-width:0}
+.txn .t-cat{font-size:28rpx;font-weight:500}
+.txn .t-note{font-size:22rpx;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2rpx}
+.txn .t-amt{font-size:30rpx;font-weight:700;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.t-in{color:var(--green)} .t-out{color:var(--red)}
+.t-save{color:var(--ink-2);font-weight:600}
+
+/* 弹窗 */
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);z-index:2000;display:flex;align-items:flex-end}
+.sheet{background:var(--card);width:100%;box-sizing:border-box;border-radius:40rpx 40rpx 0 0;padding:40rpx 40rpx calc(40rpx + env(safe-area-inset-bottom));overflow-x:hidden}
+.sheet-inner{min-height:100%}
+.sheet h3{font-size:34rpx;font-weight:700;margin-bottom:32rpx;display:flex;justify-content:space-between}
+.sheet h3 .x{color:var(--ink-2);padding:0 10rpx}
+
+/* 表单 */
+.field{margin-bottom:28rpx}
+.field .lb{font-size:26rpx;color:var(--ink-2);margin-bottom:12rpx}
+.field input,.field .picker{width:100%;padding:22rpx 24rpx;border:3rpx solid var(--line);border-radius:20rpx;background:var(--bg);font-size:30rpx;box-sizing:border-box}
+.field input{height:88rpx;line-height:44rpx}
+.search-box input{box-sizing:border-box}
+.emoji-row{display:flex;flex-wrap:wrap;gap:16rpx}
+.emoji-row .e{width:84rpx;height:84rpx;font-size:44rpx;border-radius:20rpx;border:3rpx solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center}
+.emoji-row .e.sel{border-color:var(--brand);background:rgba(245,166,35,.12)}
+.color-row{display:flex;gap:20rpx}
+.color-row .c{width:64rpx;height:64rpx;border-radius:50%}
+.color-row .c.sel{border:6rpx solid var(--ink)}
+
+/* 分段器 */
+.seg{display:flex;background:var(--line);border-radius:20rpx;padding:6rpx;gap:6rpx}
+.seg .s{flex:1;text-align:center;padding:14rpx 0;border-radius:16rpx;font-size:26rpx;color:var(--ink-2)}
+.seg .s.sel{background:var(--card);color:var(--ink);font-weight:600}
+
+/* 日历 */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20rpx;font-size:32rpx;font-weight:700}
+.cal-head .nav{width:64rpx;height:64rpx;border-radius:50%;background:var(--bg);border:2rpx solid var(--line);display:flex;align-items:center;justify-content:center}
+.cal-grid{display:flex;flex-wrap:wrap}
+.cal-cell{width:calc(100% / 7);height:96rpx;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24rpx;color:var(--ink-2);border-radius:16rpx;border:3rpx solid transparent;box-sizing:border-box}
+.cal-cell .amt{font-size:18rpx;line-height:1}
+.cal-cell.today{border-color:var(--brand);font-weight:700}
+.cal-cell.h1{background:rgba(245,166,35,.25)}
+.cal-cell.h2{background:rgba(245,166,35,.45)}
+.cal-cell.h3{background:rgba(245,166,35,.7)}
+.cal-cell.h4{background:var(--brand);color:#fff}
+.cal-cell.future{opacity:.35}
+.cal-cell.blank{visibility:hidden}
+
+/* 空状态 */
+.empty{text-align:center;padding:72rpx 32rpx;color:var(--ink-2)}
+.empty .e-ico{font-size:80rpx;margin-bottom:16rpx}
+.empty .e-txt{font-size:27rpx;margin-bottom:28rpx}
+
+/* 徽章 */
+.badges{display:flex;flex-wrap:wrap;gap:16rpx}
+.badge-item{width:calc((100% - 32rpx) / 3);background:var(--bg);border:3rpx solid var(--line);border-radius:24rpx;padding:20rpx 12rpx;text-align:center;box-sizing:border-box}
+.badge-item.unlocked{border-color:var(--brand)}
+.badge-item.locked{opacity:.45}
+.badge-item .b-ico{font-size:44rpx}
+.badge-item .b-name{font-size:24rpx;font-weight:700;margin-top:6rpx}
+.badge-item .b-desc{font-size:20rpx;color:var(--ink-2);margin-top:4rpx}
+
+/* 柱状图 */
+/* 微信 WebView 不会给 flex 拉伸出来的高度算百分比，必须显式定高（柱高%才有基准） */
+.bars{display:flex;align-items:flex-end;gap:20rpx;padding-top:44rpx}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:10rpx}
+.bar-pair{width:100%;height:260rpx;display:flex;gap:8rpx;align-items:flex-end}
+.bar{flex:1;border-radius:12rpx 12rpx 0 0;background:var(--green);min-height:4rpx}
+.bar.out{background:var(--red)}
+.bar-lb{font-size:22rpx;color:var(--ink-2)}
+
+/* 堆叠占比条 */
+.stackbar{display:flex;height:32rpx;border-radius:999rpx;overflow:hidden;background:var(--line)}
+.stackbar .seg-i{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12rpx 24rpx;margin-top:20rpx;font-size:24rpx;color:var(--ink-2)}
+.legend .dot{display:inline-block;width:18rpx;height:18rpx;border-radius:6rpx;margin-right:8rpx}
+
+/* 分类九宫格 */
+.cat-grid{display:flex;flex-wrap:wrap;gap:16rpx}
+.cat-grid .cg{width:calc((100% - 64rpx) / 5);display:flex;flex-direction:column;align-items:center;gap:4rpx;padding:16rpx 0;border-radius:20rpx;border:3rpx solid transparent;font-size:22rpx;color:var(--ink-2);box-sizing:border-box;height:112rpx}
+.cat-grid .cg.sel{border-color:var(--brand);color:var(--brand);background:rgba(245,166,35,.08)}
+.cat-grid .cg .i{font-size:38rpx}
+
+/* FAB */
+.fab{position:fixed;right:36rpx;bottom:172rpx;width:104rpx;height:104rpx;border-radius:50%;background:var(--brand);color:#fff;font-size:56rpx;box-shadow:0 12rpx 36rpx rgba(245,166,35,.4);display:flex;align-items:center;justify-content:center;z-index:1900}

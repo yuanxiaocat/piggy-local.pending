@@ -1,0 +1,147 @@
+<view class="wrap">
+  <!-- 汇总资产（钱包） -->
+  <view class="wallet-card">
+    <view class="wc-top" bindtap="toggleWallet">
+      <view>
+        <view class="wc-label">汇总资产（钱包各账户）</view>
+        <view class="wc-grand">{{wallet.grandTxt}}</view>
+        <view class="wc-sub">小荷包累计 {{wallet.savedTxt}} · 本月 +{{wallet.monthSavedTxt}}</view>
+      </view>
+      <text class="wc-arrow">{{wOpen !== false ? '▾' : '▸'}}</text>
+    </view>
+    <block wx:if="{{wOpen !== false}}">
+      <view class="wc-acc" wx:for="{{wallet.accounts}}" wx:key="id" bindtap="editWallet" bindlongpress="reorderAcc" data-id="{{item.id}}">
+        <view class="wc-ico" style="{{item.icoStyle}}">{{item.icon}}</view>
+        <view class="wc-body">
+          <view class="wc-name">{{item.name}}</view>
+          <view class="wc-tip">点击改余额 · 长按排序</view>
+        </view>
+        <view class="wc-right">
+          <view class="wc-bal">{{item.balTxt}}</view>
+          <text class="wc-tr" catchtap="openTr" data-id="{{item.id}}">⇄ 转账</text>
+        </view>
+      </view>
+      <view class="wc-add" bindtap="editWallet">＋ 添加账户</view>
+    </block>
+  </view>
+
+  <!-- 关键指标 -->
+  <view class="card">
+    <view class="card-title">📌 关键指标
+      <view class="seg mini">
+        <view class="s {{range === 'this' ? 'sel' : ''}}" bindtap="setRange" data-r="this">本月</view>
+        <view class="s {{range === '3' ? 'sel' : ''}}" bindtap="setRange" data-r="3">近3月</view>
+        <view class="s {{range === '6' ? 'sel' : ''}}" bindtap="setRange" data-r="6">近6月</view>
+      </view>
+    </view>
+    <view class="metrics">
+      <view class="metric"><view class="mk">存款（收−支）</view><view class="mv {{m.saved >= 0 ? 'green' : 'red'}}">{{m.savedTxt}}</view></view>
+      <view class="metric"><view class="mk">期间收入</view><view class="mv">{{m.incomeTxt}}</view></view>
+      <view class="metric"><view class="mk">储蓄率</view><view class="mv">{{m.rateTxt}}</view></view>
+      <view class="metric"><view class="mk">日均支出 · {{m.days}}天</view><view class="mv">{{m.dayExpTxt}}</view></view>
+    </view>
+  </view>
+
+  <!-- 柱状图 -->
+  <view class="card">
+    <view class="card-title">📊 月度收支柱状图（近 6 月）</view>
+    <view class="bars" wx:if="{{hasBars}}">
+      <view class="bar-col" wx:for="{{bars}}" wx:key="lb">
+        <view class="bar-pair">
+          <view class="bar" style="{{item.inStyle}}"><text class="tip">{{item.tipIn}}</text></view>
+          <view class="bar out" style="{{item.outStyle}}"><text class="tip">{{item.tipOut}}</text></view>
+        </view>
+        <text class="bar-lb">{{item.lb}}</text>
+      </view>
+    </view>
+    <view class="legend" wx:if="{{hasBars}}"><view><text class="dot" style="background:var(--green)"></text>收入</view><view><text class="dot" style="background:var(--red)"></text>支出</view></view>
+    <view class="empty" wx:if="{{!hasBars}}"><view class="e-ico">📈</view><view class="e-txt">还没有收支记录，去「记账」页记一笔吧</view></view>
+  </view>
+
+  <!-- 分类占比 -->
+  <view class="card">
+    <view class="card-title">🥧 本月支出分类占比</view>
+    <block wx:if="{{hasShare}}">
+      <view class="stackbar">
+        <view class="seg-i" wx:for="{{share.items}}" wx:key="cat" style="{{item.segStyle}}"></view>
+      </view>
+      <view class="legend">
+        <view wx:for="{{share.items}}" wx:key="cat"><text class="dot" style="background:{{item.color}}"></text>{{item.cat}} {{item.pctTxt}} · {{item.amtTxt}}</view>
+      </view>
+    </block>
+    <view class="empty" wx:if="{{!hasShare}}"><view class="e-ico">🍰</view><view class="e-txt">本月还没有支出记录</view></view>
+  </view>
+
+  <!-- 徽章墙 -->
+  <view class="card">
+    <view class="card-title">🏅 成就徽章墙 <text class="more">{{unlocked}}/{{badges.length}} 已点亮</text></view>
+    <view class="badges">
+      <view class="badge-item {{item.unlocked ? 'unlocked' : 'locked'}}" wx:for="{{badges}}" wx:key="name">
+        <view class="b-ico">{{item.icon}}</view>
+        <view class="b-name">{{item.name}}</view>
+        <view class="b-desc">{{item.unlocked ? '✓ 已达成' : item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 钱包：编辑/新增账户 -->
+  <view class="overlay" wx:if="{{showWallet}}" bindtap="closeWallet">
+    <scroll-view class="sheet" scroll-y scroll-with-animation scroll-into-view="{{siv}}" catchtap="noop" style="{{sheetStyle}}"><view class="sheet-inner">
+      <view class="sheet-title">{{wId ? '编辑账户' : '新增账户'}}<text class="x" bindtap="closeWallet">✕</text></view>
+      <view id="f1" bindtap="onFieldFocus" data-f="f1" class="field" wx:if="{{!wId}}">
+        <view class="lb">账户类型</view>
+        <view class="seg wk-seg">
+          <view class="s {{wKind === 'save' ? 'sel' : ''}}" bindtap="onWKind" data-k="save">💰 储蓄账户</view>
+          <view class="s {{wKind === 'credit' ? 'sel' : ''}}" bindtap="onWKind" data-k="credit">💳 信用账户</view>
+        </view>
+        <view class="type-tip">{{isCreditType ? '欠款可填负数：点余额旁「− 欠款」切换' : '余额不能为负；可点下方快捷名称直接填入'}}</view>
+        <view class="sug-row">
+          <view class="sug-chip" wx:for="{{sugNames}}" wx:key="*this" bindtap="onWSug" data-n="{{item}}">{{item}}</view>
+        </view>
+      </view>
+      <view id="f2" bindtap="onFieldFocus" data-f="f2" class="field">
+        <view class="lb">账户名称（≤8 字{{wId ? '' : '，可点上方快捷名称填入'}}）</view>
+        <input adjust-position="{{false}}" maxlength="8" placeholder="如：{{sugNames[0]}}" value="{{wName}}" bindinput="onWName" />
+      </view>
+      <view id="f3" bindtap="onFieldFocus" data-f="f3" class="field">
+        <view class="lb">当前余额（元{{isCreditType ? '，信用账户可填负数表示欠款' : ''}}）</view>
+        <view class="row" style="gap:14rpx">
+          <input adjust-position="{{false}}" type="digit" placeholder="0.00" value="{{wBalance}}" bindinput="onWBal" style="flex:1" />
+          <view class="btn btn-ghost btn-sm neg-btn" wx:if="{{isCreditType}}" bindtap="negBalance">− 欠款</view>
+        </view>
+      </view>
+      <view class="btn btn-primary btn-block" bindtap="saveWallet">保存</view>
+      <view class="btn btn-danger btn-block" wx:if="{{wId}}" bindtap="askDelWallet" style="margin-top:16rpx">🗑️ 删除账户</view>
+    </view></scroll-view>
+  </view>
+
+  <!-- 钱包：转账 -->
+  <view class="overlay" wx:if="{{showTr}}" bindtap="closeTr">
+    <scroll-view class="sheet" scroll-y scroll-with-animation scroll-into-view="{{siv}}" catchtap="noop" style="{{sheetStyle}}"><view class="sheet-inner">
+      <view class="sheet-title">⇄ 转账<text class="x" bindtap="closeTr">✕</text></view>
+      <view id="f4" bindtap="onFieldFocus" data-f="f4" class="field">
+        <view class="lb">从（转出）</view>
+        <picker range="{{accNames}}" value="{{fromIdx}}" bindchange="onTrFrom">
+          <view class="picker">{{accNames[fromIdx]}}</view>
+        </picker>
+      </view>
+      <view class="tr-swap" bindtap="swapTr">⇅ 交换方向</view>
+      <view id="f5" bindtap="onFieldFocus" data-f="f5" class="field">
+        <view class="lb">到（转入）</view>
+        <picker range="{{accNames}}" value="{{toIdx}}" bindchange="onTrTo">
+          <view class="picker">{{accNames[toIdx]}}</view>
+        </picker>
+      </view>
+      <view id="f6" bindtap="onFieldFocus" data-f="f6" class="field">
+        <view class="lb">金额（元）</view>
+        <input adjust-position="{{false}}" type="digit" placeholder="100.00" value="{{trAmount}}" bindinput="onTrAmt" />
+      </view>
+      <view id="f7" bindtap="onFieldFocus" data-f="f7" class="field">
+        <view class="lb">备注（选填）</view>
+        <input adjust-position="{{false}}" maxlength="30" placeholder="如：转去基金" value="{{trNote}}" bindinput="onTrNote" />
+      </view>
+      <view class="btn btn-primary btn-block" bindtap="submitTr">确认转账</view>
+    </view></scroll-view>
+  </view>
+
+</view>
